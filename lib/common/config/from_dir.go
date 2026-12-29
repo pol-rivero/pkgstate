@@ -28,6 +28,7 @@ func fromDir(dir string) Config {
 		entryConfig := fromFile(fullName)
 		mergeConfigs(&config, entryConfig)
 	}
+	config.Normalize()
 	log.Info("Using merged config:\n%v", config)
 	return config
 }

@@ -4,12 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pol-rivero/pkgstate/lib/common"
 	"gopkg.in/yaml.v3"
 )
 
 func (config Config) String() string {
-	sortConfig(&config)
 	writer := &strings.Builder{}
 	encoder := yaml.NewEncoder(writer)
 	encoder.SetIndent(2)
@@ -19,11 +17,6 @@ func (config Config) String() string {
 	}
 	yamlString := writer.String()
 	return addSectionSeparators(yamlString)
-}
-
-func sortConfig(cfg *Config) {
-	cfg.Packages = common.Sorted(cfg.Packages)
-	cfg.UserGroups = common.Sorted(cfg.UserGroups)
 }
 
 func addSectionSeparators(yamlString string) string {

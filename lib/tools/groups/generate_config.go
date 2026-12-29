@@ -3,7 +3,6 @@ package groups
 import (
 	"os/user"
 
-	"github.com/pol-rivero/pkgstate/lib/common"
 	"github.com/pol-rivero/pkgstate/lib/common/config"
 )
 
@@ -26,6 +25,6 @@ func (l *GroupsTool) GenerateConfig(cfg *config.Config) error {
 		}
 	}
 
-	cfg.UserGroups = common.Sorted(filteredGroups)
+	cfg.UserGroups = filteredGroups
 	return nil
 }

@@ -8,13 +8,12 @@ import (
 )
 
 func (l *GroupsTool) GatherData(config *config.Config) error {
-	desiredGroups := common.Sorted(config.UserGroups)
 	unsortedCurrentGroups, err := getUserGroups()
 	if err != nil {
 		return err
 	}
 	currentGroups := common.Sorted(unsortedCurrentGroups)
-	missingGroups, err := toMissingGroups(common.DifferenceOfOrderedSlices(desiredGroups, currentGroups))
+	missingGroups, err := toMissingGroups(common.DifferenceOfOrderedSlices(config.UserGroups, currentGroups))
 	if err != nil {
 		return err
 	}

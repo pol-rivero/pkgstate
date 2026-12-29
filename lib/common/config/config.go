@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 
+	"github.com/pol-rivero/pkgstate/lib/common"
 	"github.com/pol-rivero/pkgstate/lib/common/log"
 	"gopkg.in/yaml.v3"
 )
@@ -34,4 +35,9 @@ func fromFile(path string) Config {
 		log.Fatal("Error parsing config file (%s): %v", path, err)
 	}
 	return config
+}
+
+func (cfg *Config) Normalize() {
+	cfg.Packages = common.SortAndDeduplicate(cfg.Packages)
+	cfg.UserGroups = common.SortAndDeduplicate(cfg.UserGroups)
 }

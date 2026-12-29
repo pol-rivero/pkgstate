@@ -19,5 +19,6 @@ func Generate() {
 		}
 	}
 
+	cfg.Normalize()
 	fmt.Printf("%v", cfg)
 }

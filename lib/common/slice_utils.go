@@ -10,6 +10,10 @@ func Sorted(list []string) []string {
 	return list
 }
 
+func SortAndDeduplicate(list []string) []string {
+	return slices.Compact(Sorted(list))
+}
+
 func SplitAndTrim(s, sep string) []string {
 	parts := []string{}
 	for part := range strings.SplitSeq(s, sep) {
