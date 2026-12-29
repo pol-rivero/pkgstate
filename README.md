@@ -77,11 +77,12 @@ systemd_user:
 
 4. Run `pkgstate` to get the diff of the current state vs. the desired state.
 
-5. Run `pkgstate fix` to interactively apply the changes, or `pkgstate fix --yes` to apply them without confirmation.
+5. Run `pkgstate apply` to review and confirm changes interactively. This runs `pkgstate fix` followed by `pkgstate clean`.
+   Use `pkgstate apply --yes` to skip confirmation for both steps.
 
 > [!WARNING]
-> By default, `pkgstate` is not fully declarative because it doesn't remove *optional dependencies* (pacman), nor *recommended + suggested packages* (apt). This is done to avoid silently removing dependencies that the user might want to keep installed.  
-> To make your system completely declarative, you should add the optional dependencies you want to keep to your config, and periodically run `pkgstate clean` to remove all unused optional dependencies.
+> Cleanup can remove orphaned packages, including optional dependencies (pacman) and recommended or suggested packages (apt).
+> If you want to keep an optional package, add it explicitly to your `packages` list before running `pkgstate apply`. To skip cleanup, run `pkgstate fix` on its own.
 
 
 ## FAQs
